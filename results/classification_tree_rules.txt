@@ -1,0 +1,19 @@
+|--- elevation_m <= 8.2
+|   |--- built_share <= 0.8
+|   |   |--- elevation_m <= 3.9
+|   |   |   |--- class: 1
+|   |   |--- elevation_m >  3.9
+|   |   |   |--- class: 1
+|   |--- built_share >  0.8
+|   |   |--- class: 0
+|--- elevation_m >  8.2
+|   |--- dist_waterway_m <= 310.5
+|   |   |--- built_share <= 0.3
+|   |   |   |--- class: 1
+|   |   |--- built_share >  0.3
+|   |   |   |--- class: 0
+|   |--- dist_waterway_m >  310.5
+|   |   |--- dist_coast_m <= 1463.0
+|   |   |   |--- class: 1
+|   |   |--- dist_coast_m >  1463.0
+|   |   |   |--- class: 0

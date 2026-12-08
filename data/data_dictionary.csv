@@ -1,0 +1,54 @@
+file,column,description,unit,source,period,kind
+(every file),grid_id,Unique id of the 500 m x 500 m grid cell; joins all files,-,KUVIS grid,-,key
+grid_cells.csv,row,Grid row (0 = north),-,KUVIS grid,-,derived
+grid_cells.csv,col,Grid column (0 = west),-,KUVIS grid,-,derived
+grid_cells.csv,lon,Longitude of the cell centre (WGS84),degrees,KUVIS grid,-,derived
+grid_cells.csv,lat,Latitude of the cell centre (WGS84),degrees,KUVIS grid,-,derived
+grid_cells.csv,x_m,"Easting of the cell centre, UTM zone 42N",m,KUVIS grid,-,derived
+grid_cells.csv,y_m,"Northing of the cell centre, UTM zone 42N",m,KUVIS grid,-,derived
+grid_cells.csv,town,Town / cantonment with the largest overlap,-,geoBoundaries ADM3,2017,derived
+grid_cells.csv,inside_share,Share of the cell inside the Karachi Division boundary,0-1,geoBoundaries ADM2,2019,derived
+terrain.csv,elevation_m,Mean ground elevation,m,NASADEM (30 m),2000,observed
+terrain.csv,slope_deg,Mean slope,degrees,NASADEM (30 m),2000,derived
+terrain.csv,terrain_position_m,Cell elevation minus the mean elevation within 2 km (negative = local depression),m,NASADEM (30 m),2000,derived
+land_cover.csv,built_share,Share of 10 m pixels classed built-up,0-1,ESA WorldCover v200,2021,observed
+land_cover.csv,vegetation_share,Share of tree + shrub + grass + crop + mangrove pixels,0-1,ESA WorldCover v200,2021,observed
+land_cover.csv,bare_share,Share of bare / sparse-vegetation pixels,0-1,ESA WorldCover v200,2021,observed
+land_cover.csv,water_share,Share of water + wetland pixels,0-1,ESA WorldCover v200,2021,observed
+land_cover.csv,dominant_cover,Most frequent land-cover class in the cell,class,ESA WorldCover v200,2021,derived
+sentinel2_indices.csv,ndvi,Vegetation index (B08-B04)/(B08+B04); higher = greener,index,Sentinel-2 L2A (20 m),Nov 2023-Feb 2024,derived
+sentinel2_indices.csv,ndbi,Built-up index (B11-B08)/(B11+B08); also high on bare soil,index,Sentinel-2 L2A (20 m),Nov 2023-Feb 2024,derived
+landsat_history.csv,lst_2001,"Daytime land surface temperature, epoch 2001 (surface, NOT air temperature)",deg C,Landsat Collection 2 Level 2,Apr-Jun 2000-2002,observed
+landsat_history.csv,lst_2010,"Daytime land surface temperature, epoch 2010 (surface, NOT air temperature)",deg C,Landsat Collection 2 Level 2,Apr-Jun 2009-2011,observed
+landsat_history.csv,lst_2015,"Daytime land surface temperature, epoch 2015 (surface, NOT air temperature)",deg C,Landsat Collection 2 Level 2,Apr-Jun 2014-2016,observed
+landsat_history.csv,lst_2020,"Daytime land surface temperature, epoch 2020 (surface, NOT air temperature)",deg C,Landsat Collection 2 Level 2,Apr-Jun 2019-2021,observed
+landsat_history.csv,lst_2024,"Daytime land surface temperature, epoch 2024 (surface, NOT air temperature)",deg C,Landsat Collection 2 Level 2,Apr-Jun 2023-2025,observed
+landsat_history.csv,ndvi_2001,"Vegetation index (NDVI), epoch 2001",index,Landsat Collection 2 Level 2,Apr-Jun 2000-2002,derived
+landsat_history.csv,ndvi_2010,"Vegetation index (NDVI), epoch 2010",index,Landsat Collection 2 Level 2,Apr-Jun 2009-2011,derived
+landsat_history.csv,ndvi_2015,"Vegetation index (NDVI), epoch 2015",index,Landsat Collection 2 Level 2,Apr-Jun 2014-2016,derived
+landsat_history.csv,ndvi_2020,"Vegetation index (NDVI), epoch 2020",index,Landsat Collection 2 Level 2,Apr-Jun 2019-2021,derived
+landsat_history.csv,ndvi_2024,"Vegetation index (NDVI), epoch 2024",index,Landsat Collection 2 Level 2,Apr-Jun 2023-2025,derived
+rainfall.csv,rain_annual_normal_mm,Average yearly rainfall 1991-2020,mm/year,CHIRPS v3 (~5.5 km pixel),1991-2020,assigned
+rainfall.csv,rain_monsoon_normal_mm,Average monsoon (Jun-Sep) rainfall 1991-2020,mm,CHIRPS v3 (~5.5 km pixel),1991-2020,assigned
+rainfall.csv,rain_monsoon_2022_mm,Monsoon 2022 (Jun-Sep) rainfall,mm,CHIRPS v3 (~5.5 km pixel),2022,assigned
+population.csv,pop_2015,Number of people in the cell,persons,WorldPop R2025A (100 m),2015,modelled
+population.csv,pop_2020,Number of people in the cell,persons,WorldPop R2025A (100 m),2020,modelled
+population.csv,pop_2025,Number of people in the cell,persons,WorldPop R2025A (100 m),2025,modelled
+population.csv,pop_density_2025,People per square kilometre,persons/km2,WorldPop R2025A (100 m),2025,modelled
+osm_infrastructure.csv,road_density,"Mapped road length per km2 (supply, not traffic)",km/km2,OpenStreetMap,2026 snapshot,derived
+osm_infrastructure.csv,major_road_density,Motorway-to-secondary road length per km2,km/km2,OpenStreetMap,2026 snapshot,derived
+osm_infrastructure.csv,intersection_density,Road junctions (3+ roads) per km2,per km2,OpenStreetMap,2026 snapshot,derived
+osm_infrastructure.csv,building_density,Mapped building footprints per km2 (mapping is incomplete),per km2,OpenStreetMap,2026 snapshot,derived
+osm_infrastructure.csv,dist_drain_m,Distance to the nearest mapped drain / nullah / canal,m,OpenStreetMap,2026 snapshot,derived
+osm_infrastructure.csv,dist_waterway_m,Distance to the nearest mapped waterway of any kind,m,OpenStreetMap,2026 snapshot,derived
+water_and_floods.csv,dist_coast_m,Distance to the sea coast,m,OpenStreetMap coastline,2026 snapshot,derived
+water_and_floods.csv,water_occurrence_pct,How often open water was seen (% of clear observations),%,JRC Global Surface Water v1.4,1984-2021,observed
+water_and_floods.csv,seasonal_water_share,Share of pixels that are water only part of the year (1-11 months),0-1,JRC Global Surface Water v1.4,1984-2021,observed
+water_and_floods.csv,permanent_water_share,Share of pixels that are water all year,0-1,JRC Global Surface Water v1.4,1984-2021,observed
+water_and_floods.csv,sar_flood_share_2020,Share of the cell that became open water within 48 h after the heaviest 2020 rain days (radar),0-1,Sentinel-1 radar + CHIRPS daily,Jun-Sep 2020,observed
+water_and_floods.csv,sar_flood_share_2022,Share of the cell that became open water within 48 h after the heaviest 2022 rain days (radar),0-1,Sentinel-1 radar + CHIRPS daily,Jun-Sep 2022,observed
+land_use_change.csv,built_2005,Share of the cell mapped as artificial surface,0-1,World Bank EO4SD Karachi land use,2005,observed
+land_use_change.csv,built_2017,Share of the cell mapped as artificial surface,0-1,World Bank EO4SD Karachi land use,2017,observed
+rainfall_monthly_city.csv,year,Calendar year,-,CHIRPS v3,1981-2025,-
+rainfall_monthly_city.csv,month,Month (1-12),-,CHIRPS v3,1981-2025,-
+rainfall_monthly_city.csv,rain_mm,Karachi-average rainfall in that month,mm,CHIRPS v3,1981-2025,observed

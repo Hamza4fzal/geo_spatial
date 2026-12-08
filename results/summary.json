@@ -1,0 +1,235 @@
+{
+  "preprocessing": {
+    "n_cells": 14701,
+    "n_land_cells": 13187,
+    "n_columns": 68,
+    "n_datasets": 10,
+    "area_km2_land": 3296.75,
+    "median_lst_by_epoch": {
+      "2001": 44.26,
+      "2010": 50.27,
+      "2015": 48.43,
+      "2020": 47.83,
+      "2024": 50.74
+    }
+  },
+  "exploration": {
+    "built_minus_bare_first": -3.62,
+    "built_minus_bare_last": -6.09,
+    "built_cooler_than_bare_every_epoch": true,
+    "median_ndvi_2001": 0.066,
+    "median_ndvi_2024": 0.157,
+    "rho_lst_ndvi": -0.013,
+    "rho_lst_built": -0.521,
+    "rho_lst_bare": 0.422,
+    "rho_lst_dist_coast": 0.66,
+    "wettest_monsoons": [
+      {
+        "year": 2022,
+        "monsoon_mm": 671.0,
+        "percent_of_normal": 380.0
+      },
+      {
+        "year": 1994,
+        "monsoon_mm": 527.6,
+        "percent_of_normal": 298.8
+      },
+      {
+        "year": 2020,
+        "monsoon_mm": 446.0,
+        "percent_of_normal": 252.6
+      }
+    ],
+    "population_2015": 16158037.0,
+    "population_2025": 18948637.6,
+    "osm_completeness": {
+      "dense_cells": 1907,
+      "dense_poorly_mapped": 1264,
+      "share_poorly_mapped": 0.6628,
+      "rho_buildings_population": 0.5225
+    }
+  },
+  "clustering": {
+    "heat": {
+      "k": 3,
+      "silhouette": 0.5309,
+      "n_cells": 11889
+    },
+    "urban": {
+      "k": 3,
+      "silhouette": 0.3772,
+      "n_cells": 12777
+    },
+    "infra": {
+      "k": 4,
+      "silhouette": 0.5819,
+      "n_cells": 13187
+    },
+    "heat_hotspots": {
+      "threshold_rel_lst": 3.44,
+      "n_hottest_cells": 1318,
+      "n_hotspots": 26,
+      "largest_cells": 483,
+      "max_mean_lst": 57.0887,
+      "share_hottest_bare": 0.6844,
+      "largest_town": "Gadap Town"
+    },
+    "heat_profiles": [
+      {
+        "cluster": 0,
+        "name": "low NDBI, high NDVI, low LST",
+        "n_cells": 413,
+        "mean_lst_2024": 37.2718
+      },
+      {
+        "cluster": 1,
+        "name": "high built-up, high population density, low LST",
+        "n_cells": 2746,
+        "mean_lst_2024": 46.2734
+      },
+      {
+        "cluster": 2,
+        "name": "near city average",
+        "n_cells": 8730,
+        "mean_lst_2024": 51.7122
+      }
+    ]
+  },
+  "association_rules": {
+    "heat": {
+      "n_transactions": 11889,
+      "n_rules": 30,
+      "n_rules_high": 9,
+      "top_high_rule": [
+        {
+          "if": "Distance to coast=Far AND Vegetation=Sparse",
+          "confidence": 0.7366,
+          "lift": 2.222
+        }
+      ]
+    },
+    "flood": {
+      "n_transactions": 13184,
+      "n_rules": 28,
+      "base_rate": 0.0686,
+      "top_rule": [
+        {
+          "if": "Built-up=<20 % AND Elevation=<=10 m AND Waterway distance=>=1 km",
+          "support": 0.03,
+          "confidence": 0.6444,
+          "lift": 9.398
+        }
+      ],
+      "radar_base_rate": 0.0161,
+      "rules_checked_with_radar": 28,
+      "rules_with_sar_lift_above_1": 28,
+      "median_sar_lift": 5.085
+    }
+  },
+  "classification": {
+    "n_cells": 11913,
+    "positive_rate": 0.0621,
+    "best_depth": 3,
+    "spatial_cv": {
+      "accuracy": 0.8409,
+      "balanced_accuracy": 0.8508,
+      "precision": 0.2624,
+      "recall": 0.8622,
+      "f1": 0.4024,
+      "roc_auc": 0.8942,
+      "TP": 638,
+      "FP": 1793,
+      "TN": 9380,
+      "FN": 102
+    },
+    "random_cv": {
+      "accuracy": 0.8481,
+      "balanced_accuracy": 0.8509,
+      "precision": 0.2708,
+      "recall": 0.8541,
+      "f1": 0.4112,
+      "roc_auc": 0.892,
+      "TP": 632,
+      "FP": 1702,
+      "TN": 9471,
+      "FN": 108
+    },
+    "top_feature": "elevation_m",
+    "top_importance": 0.8014,
+    "first_split": "elevation_m <= 8.2",
+    "radar_check": {
+      "n_cells": 11097,
+      "n_flooded": 159,
+      "flooded_rate": 0.0143,
+      "tree_auc": 0.8434,
+      "elevation_only_auc": 0.7659,
+      "tree_recall": 0.8365,
+      "tree_precision": 0.0563
+    }
+  },
+  "anomaly_detection": {
+    "heat": {
+      "n_cells": 11887,
+      "n_flagged": 238,
+      "n_warmer": 76,
+      "n_cooler": 162,
+      "flagged_by_cover": {
+        "bare": 129,
+        "crop": 32,
+        "mangrove": 24,
+        "grass": 20,
+        "shrub": 15,
+        "tree": 7,
+        "built": 6,
+        "water": 5
+      }
+    },
+    "change": {
+      "n_cells": 12777,
+      "n_flagged": 256,
+      "n_loss": 96,
+      "n_gain": 160
+    }
+  },
+  "vulnerability": {
+    "n_scored": 13187,
+    "weights": {
+      "heat": 0.25,
+      "flood": 0.25,
+      "urbanization": 0.25,
+      "environmental": 0.25
+    },
+    "rho_heat_flood": -0.607,
+    "top_quintile_cells": 2644,
+    "stable_top_share": 0.2179,
+    "median_rank_range": 55.5,
+    "spearman_vs_other_weights": {
+      "heat_flood_heavy": 0.8609,
+      "environment_heavy": 0.9299
+    },
+    "k_regimes": 3,
+    "regimes": [
+      {
+        "cluster": 0,
+        "name": "low environmental",
+        "n_cells": 4164,
+        "mean_uvi": 0.4393
+      },
+      {
+        "cluster": 1,
+        "name": "low flood, high heat, low urbanization",
+        "n_cells": 5697,
+        "mean_uvi": 0.482
+      },
+      {
+        "cluster": 2,
+        "name": "high environmental, low heat, high flood",
+        "n_cells": 3274,
+        "mean_uvi": 0.5714
+      }
+    ],
+    "n_hotspots": 36,
+    "population_very_high": 7273402.2,
+    "population_total": 18948637.6
+  }
+}

@@ -1,0 +1,8 @@
+variable,spearman_rho_with_lst_2024,n_cells
+built_share,-0.521,13162
+log_pop_density,-0.461,13162
+ndvi,-0.013,11889
+vegetation_share,0.189,13162
+bare_share,0.422,13162
+elevation_m,0.637,13162
+dist_coast_m,0.66,13162

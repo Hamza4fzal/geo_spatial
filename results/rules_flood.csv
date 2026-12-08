@@ -1,0 +1,29 @@
+if,then,n_conditions,support,confidence,lift,radar_flood_rate,sar_lift
+Built-up=<20 % AND Elevation=<=10 m AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.03,0.6444,9.398,0.112,6.95
+Elevation=<=10 m AND Monsoon rainfall=Low AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0177,0.6393,9.324,0.0932,5.78
+Built-up=<20 % AND Drain distance=>=1 km AND Elevation=<=10 m,Intermittent water=Observed,3,0.0382,0.6335,9.239,0.1096,6.79
+Built-up=<20 % AND Elevation=<=10 m AND Slope=Flat (<2 deg),Intermittent water=Observed,3,0.0282,0.6294,9.18,0.0923,5.72
+Elevation=<=10 m AND Monsoon rainfall=Low,Intermittent water=Observed,2,0.0259,0.62,9.042,0.0896,5.56
+Elevation=<=10 m AND Slope=Flat (<2 deg) AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0225,0.6188,9.024,0.0756,4.69
+Built-up=<20 % AND Elevation=<=10 m AND Terrain=Neutral,Intermittent water=Observed,3,0.025,0.6161,8.985,0.1412,8.76
+Elevation=<=10 m AND Slope=Flat (<2 deg) AND Terrain=Neutral,Intermittent water=Observed,3,0.019,0.6158,8.98,0.0993,6.16
+Drain distance=>=1 km AND Elevation=<=10 m AND Slope=Flat (<2 deg),Intermittent water=Observed,3,0.0278,0.611,8.911,0.0809,5.02
+Built-up=<20 % AND Elevation=<=10 m,Intermittent water=Observed,2,0.0437,0.5963,8.696,0.1338,8.29
+Elevation=<=10 m AND Slope=Flat (<2 deg),Intermittent water=Observed,2,0.0301,0.577,8.416,0.0837,5.19
+Elevation=<=10 m AND Terrain=Neutral AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0185,0.5768,8.413,0.0952,5.91
+Elevation=<=10 m AND Vegetation=Dense AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0174,0.5768,8.412,0.0504,3.12
+Drain distance=>=1 km AND Elevation=<=10 m AND Vegetation=Dense,Intermittent water=Observed,3,0.0196,0.5692,8.302,0.0484,3.0
+Drain distance=>=1 km AND Elevation=<=10 m AND Terrain=Neutral,Intermittent water=Observed,3,0.0241,0.554,8.08,0.0876,5.43
+Elevation=<=10 m AND Vegetation=Dense,Intermittent water=Observed,2,0.0225,0.54,7.875,0.0745,4.62
+Elevation=<=10 m AND Waterway distance=>=1 km,Intermittent water=Observed,2,0.0333,0.536,7.817,0.0861,5.34
+Drain distance=>=1 km AND Elevation=<=10 m,Intermittent water=Observed,2,0.0435,0.531,7.744,0.083,5.15
+Elevation=<=10 m,Intermittent water=Observed,1,0.0517,0.4796,6.994,0.0972,6.03
+Monsoon rainfall=Low AND Terrain=Neutral,Intermittent water=Observed,2,0.0175,0.2175,3.172,0.0335,2.08
+Built-up=<20 % AND Monsoon rainfall=Low AND Slope=Flat (<2 deg),Intermittent water=Observed,3,0.0212,0.1994,2.908,0.0258,1.6
+Monsoon rainfall=Low AND Slope=Flat (<2 deg),Intermittent water=Observed,2,0.0221,0.1807,2.636,0.023,1.43
+Built-up=<20 % AND Slope=Flat (<2 deg) AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0225,0.1674,2.442,0.0244,1.51
+Built-up=<20 % AND Slope=Flat (<2 deg) AND Terrain=Neutral,Intermittent water=Observed,3,0.0201,0.1534,2.237,0.0278,1.73
+Built-up=<20 % AND Slope=Flat (<2 deg) AND Vegetation=Dense,Intermittent water=Observed,3,0.0177,0.1456,2.124,0.0205,1.27
+Built-up=<20 % AND Vegetation=Dense AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0188,0.1451,2.116,0.0186,1.16
+Built-up=<20 % AND Terrain=Neutral AND Waterway distance=>=1 km,Intermittent water=Observed,3,0.0173,0.1429,2.083,0.0255,1.58
+Drain distance=>=1 km AND Slope=Flat (<2 deg) AND Vegetation=Dense,Intermittent water=Observed,3,0.0174,0.1392,2.03,0.02,1.24

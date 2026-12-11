@@ -259,4 +259,5 @@ Three results differ on purpose:
 - Associations are not causes.
 - The vulnerability index compares places *within* Karachi; it is not an official risk assessment.
 #   K U V I S _ 2  
+ #   g e o _ s p a t i a l  
  

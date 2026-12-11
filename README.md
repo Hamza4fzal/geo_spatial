@@ -258,3 +258,5 @@ Three results differ on purpose:
   water between buildings.
 - Associations are not causes.
 - The vulnerability index compares places *within* Karachi; it is not an official risk assessment.
+#   K U V I S _ 2  
+ 

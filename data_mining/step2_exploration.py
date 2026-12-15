@@ -1,29 +1,4 @@
-"""STEP 2 - EXPLORATORY DATA ANALYSIS (descriptive statistics, correlation, change over time)
-=========================================================================================
 
-Concept
--------
-Before mining, look at the data: summary statistics (mean, median, spread), how variables relate to each
-other (correlation), and how they change over time. This catches errors and gives the first findings.
-
-Spearman correlation (rho, -1..+1) is used instead of Pearson because it compares ranks, so it also works
-for skewed, non-linear relationships (population, distances). rho > 0: both rise together; rho < 0: one
-rises as the other falls. Correlation is NOT causation.
-
-How KUVIS uses it
------------------
-  * Summary statistics of the main variables over Karachi's land cells.
-  * Heat over time: median relative surface temperature of built-up, bare and vegetated cells in every
-    Landsat epoch 2001-2024  -> finding: built-up land is COOLER at the surface than bare desert.
-  * Vegetation over time: city median NDVI per epoch.
-  * Correlation of 2024 surface temperature with vegetation, built-up share, bare ground, population,
-    distance to the sea and elevation.
-  * Rainfall: monsoon total of every year 1981-2025 (2020 and 2022 were the flood years).
-  * Data quality: how complete is OpenStreetMap? Share of densely built cells with almost no mapped buildings.
-
-Output: results/eda_*.csv
-Run:    python data_mining/step2_exploration.py
-"""
 
 from __future__ import annotations
 

@@ -1,33 +1,3 @@
-"""STEP 6 - ANOMALY (OUTLIER) DETECTION with Isolation Forest
-==========================================================
-
-Concept
--------
-An anomaly is a record that does not follow the pattern of the others. ISOLATION FOREST builds many random
-trees that split the data at random values; an unusual record ends up alone ("isolated") after only a few
-splits, a normal record needs many. The average number of splits becomes an anomaly score.
-`contamination` = the share of records to flag (here the 2 % most unusual).
-
-What counts as unusual depends on the comparison. A cell in the desert is hot simply because it is desert, so
-KUVIS measures each cell against its CONTEXT and gives the forest those context differences:
-
-How KUVIS uses it
------------------
-  A. Heat anomalies - relative surface temperature 2024 compared with
-       1. cells of the same land-cover type   (robust z-score inside the class),
-       2. its neighbours within 1.5 km        (cell minus neighbour mean),
-       3. its own past                        (2024 minus the mean of earlier epochs).
-     Flagged cells are "warmer than context" or "cooler than context".
-  B. Unusual change 2001 -> 2024 - change of relative vegetation and relative heat, compared with cells that
-     STARTED in a similar state (same 2001-vegetation decile and built-up band). Flagged cells are "unusual
-     vegetation loss" or "unusual vegetation gain" (new parks / irrigation, quarries, construction, ...).
-
-An anomaly is a statistical observation worth a closer look, not a hazard or an error by itself.
-
-Output: results/anomaly_cells.csv
-Run:    python data_mining/step6_anomaly_detection.py
-"""
-
 from __future__ import annotations
 
 import numpy as np

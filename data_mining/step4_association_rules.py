@@ -1,41 +1,3 @@
-"""STEP 4 - ASSOCIATION RULE MINING (Apriori)
-===========================================
-
-Concept
--------
-Association rules find conditions that frequently occur TOGETHER, written  IF {A, B} THEN {C}.
-Every record becomes a "transaction" (a basket of items such as "Elevation=<=10 m", "Built-up=High").
-
-  support     = share of all records containing A, B and C              (how common the rule is)
-  confidence  = support(A,B,C) / support(A,B)                           (how often C holds when A,B hold)
-  lift        = confidence / support(C)                                 (how many times MORE likely C is
-                                                                         when A,B hold; lift > 1 = positive link)
-
-Apriori first finds all "frequent itemsets" (support >= minimum), using the rule that every subset of a
-frequent itemset must itself be frequent, then turns them into rules that pass minimum confidence and lift.
-Numeric columns must be discretized first (Low / Medium / High, or meaningful physical ranges).
-Rules describe co-occurrence, never cause and effect.
-
-How KUVIS uses it
------------------
-  A. Heat rules   - which land-surface conditions go together with High (or Low) relative surface heat?
-                    Items: tertiles of vegetation, bare ground, distance to the sea and elevation; built-up
-                    (<20 %, 20-60 %, >60 %) and population density (<1, 1-1,000, >1,000 per km2) in fixed
-                    ranges, because half of the land cells have no buildings and a third have no people, so
-                    equal thirds are impossible. Thresholds: support >= 5 %, confidence >= 60 %, lift >= 1.2.
-  B. Flood rules  - which terrain / drainage / rainfall conditions go together with OBSERVED INTERMITTENT
-                    SURFACE WATER (water seen in some months but not all; JRC satellite record 1984-2021)?
-                    That outcome is rare (~7 % of cells), so thresholds are set relative to it: support >=
-                    max(1 %, base rate / 4), confidence >= 2 x base rate, lift >= 2.
-                    Each flood rule is then checked against Sentinel-1 radar flood water from the 2020/2022
-                    storms, which the rules never saw ("sar_lift" = how much more often radar saw flooding).
-
-A rule is dropped as redundant when a shorter rule with the same conclusion is (almost) as strong
-(lift within 2 %): "IF A THEN C" already says what "IF A, B THEN C" says.
-
-Output: results/rules_heat.csv, results/rules_flood.csv
-Run:    python data_mining/step4_association_rules.py
-"""
 
 from __future__ import annotations
 
@@ -45,8 +7,8 @@ from mlxtend.frequent_patterns import apriori, association_rules
 from common import load_clean, land_cells, save_csv, save_summary
 from step1_preprocessing import bins, tertiles
 
-SAR_FLOODED = 0.02          # a cell counts as radar-flooded when >= 2 % of it turned into open water
-INTERMITTENT = 0.02         # ... and as "intermittent water observed" when >= 2 % of its pixels are seasonal water
+SAR_FLOODED = 0.02         
+INTERMITTENT = 0.02        
 
 
 def to_transactions(items: pd.DataFrame) -> pd.DataFrame:
@@ -87,7 +49,7 @@ def drop_redundant(rules: pd.DataFrame, tolerance: float = 0.02) -> pd.DataFrame
 
 
 def heat_rules(land: pd.DataFrame) -> pd.DataFrame:
-    cells = land.dropna(subset=["lst_2024", "ndvi", "ndbi", "log_pop_density"])   # same cells as the heat clusters
+    cells = land.dropna(subset=["lst_2024", "ndvi", "ndbi", "log_pop_density"])   
     items = pd.DataFrame({
         "Surface heat": tertiles(cells.lst_rel_2024),
         # over half of the land cells have 0 % built-up, so equal thirds are impossible -> fixed ranges instead
@@ -105,7 +67,7 @@ def heat_rules(land: pd.DataFrame) -> pd.DataFrame:
 
 
 def flood_rules(land: pd.DataFrame):
-    cells = land[land.permanent_water_share <= 0.5]            # rivers, lakes and the sea are not "intermittent"
+    cells = land[land.permanent_water_share <= 0.5]          
     observed = (cells.seasonal_water_share >= INTERMITTENT).map({True: "Observed", False: "Not observed"})
     items = pd.DataFrame({
         "Elevation": bins(cells.elevation_m, [-1e9, 10, 30, 100, 1e9], ["<=10 m", "10-30 m", "30-100 m", ">100 m"]),

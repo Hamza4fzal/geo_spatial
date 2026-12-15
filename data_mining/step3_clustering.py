@@ -1,36 +1,4 @@
-"""STEP 3 - CLUSTERING (K-means and DBSCAN)
-=========================================
 
-Concept
--------
-Clustering groups records so that records in the same group are similar and records in different groups are
-different. No labels are needed (unsupervised learning).
-
-  K-means   - you choose K; each cell joins the nearest of K centres; centres move to the mean of their cells;
-              repeat until stable. Variables are z-score normalized first so each has equal weight.
-              Choosing K: the ELBOW method (inertia = within-cluster distance, look for the bend) and the
-              SILHOUETTE score (-1..1, how much closer a cell is to its own cluster than to the next one;
-              higher is better). Rule used here: highest silhouette for K >= 3, ignoring K values that
-              create a tiny cluster (< 2 % of cells).
-  DBSCAN    - density-based: a cluster is a dense region of points (at least `min_samples` neighbours within
-              distance `eps`). It finds clusters of any shape, does not need K, and leaves isolated points as
-              "noise". Here it runs on map coordinates (metres) to find geographic hot spots.
-
-How KUVIS uses it
------------------
-  A. Heat profiles      K-means on surface temperature, NDVI, NDBI, built-up share and population density.
-  B. Heat hot spots     DBSCAN on the location of the hottest 10 % of land cells (eps = 750 m, min_samples = 5;
-                        750 m is just over the 707 m diagonal between neighbouring cells).
-  C. Urban change       K-means on how each cell changed 2001 -> 2024 (vegetation, heat, population growth).
-  D. Infrastructure     K-means on mapped road / junction / building density and population density.
-  (The vulnerability step 7 reuses these functions for stress regimes and stress concentrations.)
-
-Each cluster gets a name generated from its numbers: the (up to) three variables whose cluster mean is
-furthest from the city mean (|z| >= 0.5), e.g. "high LST, low built-up". Nothing is named by hand.
-
-Output: results/clustering_cells.csv, clustering_k_selection.csv, clustering_profiles.csv, heat_hotspots.csv
-Run:    python data_mining/step3_clustering.py
-"""
 
 from __future__ import annotations
 
@@ -43,7 +11,7 @@ from common import CELL_AREA_KM2, RANDOM_STATE, load_clean, land_cells, save_csv
 from step1_preprocessing import zscore
 
 
-# ------------------------------------------------------------------------------------------ K-means toolkit
+
 def choose_k(X: np.ndarray, k_values=range(2, 11)) -> tuple[int, pd.DataFrame]:
     """Try every K: record inertia (for the elbow plot) and silhouette; pick K by the rule in the docstring."""
     rows = []
@@ -84,13 +52,13 @@ def profile_clusters(df: pd.DataFrame, labels: np.ndarray, features: list[str], 
     return pd.DataFrame(rows)
 
 
-# ------------------------------------------------------------------------------------------- DBSCAN toolkit
+
 def dbscan_hotspots(cells: pd.DataFrame, eps_m: float = 750, min_samples: int = 5, min_cells: int = 5) -> np.ndarray:
     """Geographic DBSCAN on cell centres (metres). Returns a hot-spot id per cell: 0 = largest hot spot,
     -1 = noise or a group smaller than `min_cells`."""
     raw = DBSCAN(eps=eps_m, min_samples=min_samples).fit_predict(cells[["x_m", "y_m"]].values)
     sizes = pd.Series(raw[raw >= 0]).value_counts()
-    big = sizes[sizes >= min_cells].index                      # value_counts is sorted largest first
+    big = sizes[sizes >= min_cells].index                     
     renumber = {old: new for new, old in enumerate(big)}
     return np.array([renumber.get(v, -1) for v in raw])
 
@@ -107,7 +75,7 @@ def describe_hotspots(cells: pd.DataFrame, ids: np.ndarray, value_cols: list[str
     return pd.DataFrame(rows)
 
 
-# ------------------------------------------------------------------------------------------- applications
+
 HEAT_FEATURES = ["lst_2024", "ndvi", "ndbi", "built_share", "log_pop_density"]
 HEAT_NAMES = {"lst_2024": "LST", "ndvi": "NDVI", "ndbi": "NDBI", "built_share": "built-up", "log_pop_density": "population density"}
 URBAN_FEATURES = ["ndvi_rel_change", "lst_rel_change", "pop_growth", "built_share"]

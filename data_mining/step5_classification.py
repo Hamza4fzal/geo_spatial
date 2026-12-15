@@ -1,39 +1,4 @@
-"""STEP 5 - CLASSIFICATION (Decision Tree) with honest evaluation
-==============================================================
 
-Concept
--------
-Classification learns a rule that predicts a known label (supervised learning). A DECISION TREE repeatedly
-splits the data on the question that best separates the classes ("elevation <= 8 m?"), giving IF-THEN rules a
-person can read. `max_depth` limits how many questions are asked (deeper = more detailed but may overfit).
-
-Evaluation on data the model has NOT seen:
-  * Cross-validation: split the data into 5 parts; train on 4, test on the 5th; repeat 5 times.
-  * SPATIAL BLOCK cross-validation: neighbouring map cells are almost identical, so a random split lets the
-    model "cheat" (it is tested on the twin of a training cell). Here whole 5 km x 5 km blocks go to either
-    training or testing. The random split is also run, to show how optimistic it is.
-  * Metrics from the confusion matrix (TP, FP, TN, FN):
-      accuracy = correct / all            balanced accuracy = mean of recall on each class (fair when rare)
-      precision = TP / (TP + FP)           recall = TP / (TP + FN)        F1 = harmonic mean of the two
-      ROC-AUC = chance that a random positive cell gets a higher score than a random negative (0.5 = guessing)
-  * class_weight="balanced": the positive class is rare (~6 %), so its errors are weighted up.
-
-How KUVIS uses it
------------------
-  Label   "intermittent surface water observed" = at least 2 % of the cell's pixels are water in some months
-          but not all (JRC Global Surface Water, 1984-2021). This is a satellite PROXY for water collecting
-          on the ground - it is not a record of urban street flooding.
-  Inputs  terrain, land cover, vegetation, distance to drains / waterways / coast and monsoon rainfall.
-          No water-derived variable is used as input, so the label is not predicted from itself.
-  Depth   chosen among 2, 3, 4, 5, 6, 8 by spatial-block balanced accuracy.
-  Check   the out-of-fold probabilities are compared with Sentinel-1 RADAR flood water after the heaviest
-          2020 and 2022 rain days - an independent observation the model never saw - and with a one-variable
-          baseline (low elevation only).
-
-Output: results/classification_cells.csv, classification_metrics.csv, classification_importance.csv,
-        classification_tree_rules.txt
-Run:    python data_mining/step5_classification.py
-"""
 
 from __future__ import annotations
 

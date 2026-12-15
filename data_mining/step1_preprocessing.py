@@ -1,35 +1,4 @@
-"""STEP 1 - DATA PREPROCESSING
-==============================
 
-Concept
--------
-Real data is never ready for mining. Preprocessing turns raw tables into one clean analysis table:
-
-  1. Data integration   - combine several sources into one table using a common key.
-  2. Data cleaning      - decide which records to analyse; handle missing values honestly.
-  3. Data transformation / feature engineering - create variables that make patterns comparable
-                          (relative values, logarithms, changes over time).
-  4. Normalization and discretization - helper functions used by the later steps.
-
-How KUVIS uses it
------------------
-  * Integration: the 10 CSV files (terrain, land cover, Landsat, rainfall, population, OSM, ...) all have one
-    row per 500 m grid cell, so they are joined on `grid_id` into a single table of 14,701 cells.
-  * Cleaning: a cell is analysed only if at least half of it is inside Karachi and less than half of it is
-    water ("land cell"). Missing values are NOT replaced by zero or by an average: a missing satellite value
-    means "not observed", and inventing it would create fake patterns. Each later step drops the cells that
-    lack the variables it needs.
-  * Feature engineering:
-      - relative LST  = cell temperature - median of all land cells in the same year.
-        Satellite temperatures from different years were taken on days with different weather, so absolute
-        values cannot be compared across years; the relative value can.
-      - relative NDVI (same idea for vegetation) and the change 2001 -> 2024 of both.
-      - log population density (population is extremely skewed; the log spreads it out).
-      - population growth 2015 -> 2025, built-up change 2005 -> 2017.
-
-Output: results/clean_dataset.csv, results/preprocessing_missing_values.csv
-Run:    python data_mining/step1_preprocessing.py
-"""
 
 from __future__ import annotations
 
@@ -41,7 +10,7 @@ from common import DATASETS, load_csv, save_csv, save_summary
 EPOCHS = [2001, 2010, 2015, 2020, 2024]
 
 
-# ----------------------------------------------------------------------------------------------- 1. integration
+
 def integrate() -> pd.DataFrame:
     """Join every dataset on grid_id. A left join keeps every grid cell even if one source has no value."""
     table = load_csv(DATASETS[0])
@@ -50,14 +19,14 @@ def integrate() -> pd.DataFrame:
     return table
 
 
-# ----------------------------------------------------------------------------------------------- 2. cleaning
+
 def add_land_flag(df: pd.DataFrame) -> pd.DataFrame:
     """Land cell = at least 50 % inside the Karachi boundary and less than 50 % water (ESA WorldCover)."""
     df["is_land"] = (df["inside_share"] >= 0.5) & (df["water_share"].fillna(1) < 0.5)
     return df
 
 
-# ----------------------------------------------------------------------------------------------- 3. features
+
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
     land = df["is_land"]
     for year in EPOCHS:
@@ -80,7 +49,7 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# ----------------------------------------------------------------------------------------------- 4. helpers
+
 def zscore(values: pd.DataFrame | pd.Series):
     """Normalization: (x - mean) / standard deviation -> every variable gets mean 0 and SD 1,
     so variables measured in degrees, metres and persons have equal influence on distances."""
